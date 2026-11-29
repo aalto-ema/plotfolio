@@ -1,11 +1,6 @@
 name: Windows installer
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/windows-installer.yml'
-      - 'packaging/windows/**'
 
 permissions:
   contents: read
@@ -39,4 +34,5 @@ jobs:
           path: |
             dist/installer/*-Setup.exe
             dist/installer/*-Setup.exe.sha256
+          retention-days: 7
           if-no-files-found: error
